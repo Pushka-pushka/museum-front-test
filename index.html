@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дом культуры и музей</title>
+    <!-- Bootstrap 5 CSS -->
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+    <link href="css/bootstrap.css" rel="stylesheet">
+    <style>
+        .carousel-item {
+            height: 70vh;
+            min-height: 400px;
+            margin-top: 30px;
+        }
+
+        .carousel-caption {
+            /* background-color: rgba(66, 66, 66, 0.6); */
+            border-radius: 25px;
+            padding: 15px;
+
+        }
+
+        .carousel-caption h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .carousel-caption p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+
+        .btn-custom {
+            padding: 10px 30px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+        }
+
+        .nav-link:hover {
+            color: #f39c12 !important;
+        }
+
+        /* Активная ссылка */
+        .nav-link.active {
+            color: #f39c12 !important;
+            font-weight: bold;
+        }
+
+
+        /* footer {
+            margin-top: 5px;
+        } */
+
+        /* Exhibits section */
+        .exhibits-title {
+            margin-top: 5px;
+
+        }
+
+        .exhibits {
+            padding: 60px 0;
+            background-color: #1861aa;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #343a40;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #969902;
+        }
+
+        .exhibit-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            background-color: #332f0863;
+            color: rgb(243, 229, 242);
+        }
+
+        .exhibit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(160, 35, 35, 0.1);
+        }
+
+        .exhibit-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .exhibit-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .exhibit-card:hover .exhibit-image img {
+            transform: scale(1.05);
+        }
+
+        .exhibit-info {
+            padding: 20px;
+        }
+
+        .exhibit-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .exhibit-info p {
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* BG */
+        .exhibits-bg {
+
+            background-color: #ada02963;
+            color: rgb(243, 229, 242);
+
+        }
+
+        /* visits */
+        .visit-bg {
+
+            background-color: #ada02963;
+            color: rgb(243, 229, 242);
+        }
+
+        .visit-content h3 {
+            color: #ce0000;
+            line-height: 1.6;
+
+        }
+
+        .visit-content p {
+            color: #180808;
+            line-height: 1.6;
+        }
+
+        .visit-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+
+        /* карта */
+        .map-container {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        /* Адаптация для мобильных */
+        @media (max-width: 576px) {
+            .col-sm-5 {
+                width: 100% !important;
+            }
+        }
+
+
+        /* booking */
+        .visit-info, .visit-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .info-item {
+            margin-bottom: 20px;
+        }
+
+        .info-item h3 {
+            color: #c9a66b;
+            margin-bottom: 5px;
+        }
+
+        form {
+            display: grid;
+            gap: 15px;
+        }
+
+        form input, form textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Навигационная панель -->
+
+    <!-- <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" style="background: rgba(147, 255, 6, 0.8);"> -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background: rgba(59, 47, 38, 0.95);">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="image/logo.png" alt="Logo" width="30" height="30" class="d-inline-block align-text-top">
+                Дом культуры и музей
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto nav-underline">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">О нас</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#exhibits">Экспозиции</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacts">Контакты</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#booking">Посещение музея</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">услуги</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <main>
+
+        <section id="home" class="page-section active">
+            <!-- Карусель для выбора -->
+            <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+                </div>
+                <div class="carousel-inner">
+                    <!-- Дом культуры -->
+                    <div class="carousel-item active"
+                        style="background:linear-gradient(rgba(0, 0, 0, 0.5), rgba(49, 49, 48, 0.5)), url('image/mus.jpg') center/cover no-repeat;">
+                        <div class="carousel-caption d-flex flex-column justify-content-center h-100">
+                            <h3>Дом культуры</h3>
+                            <p>Место встречи творческих людей, проведения мероприятий и культурного досуга</p>
+                            <div>
+                                <a href="culture-house.html" class="btn btn-primary btn-custom me-2">Подробнее</a>
+                                <a href="events.html" class="btn btn-outline-light btn-custom">Мероприятия</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Музей -->
+                    <div class="carousel-item"
+                        style="background:linear-gradient(rgba(34, 34, 34, 0.5), rgba(135, 145, 116, 0.5)),  url('image/dior.jpg') center/cover no-repeat;">
+                        <div class="carousel-caption d-flex flex-column justify-content-center h-100">
+                            <h3>Музей</h3>
+                            <p>Хранилище истории, искусства и культурного наследия нашего региона</p>
+                            <div>
+                                <a href="museum.html" class="btn btn-primary btn-custom me-2">Подробнее</a>
+                                <a href="exhibitions.html" class="btn btn-outline-light btn-custom">Экспозиции</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                    <span class="visually-hidden">Предыдущий</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                    <span class="visually-hidden">Следующий</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="about" class="page-section">
+            <div class="container">
+                <div class="section-title p-3">
+                    <h2>О клубе</h2>
+                </div>
+            </div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-6 mb-3 mb-sm-0">
+                        <h2>О доме культуры</h2>
+                        <p>Мы объединяем под одной крышей Дом культуры и Музей, создавая уникальное пространство для
+                            культурного развития, творческого самовыражения и знакомства с историческим наследием.</p>
+                        <p>Наша миссия - сохранять традиции и создавать новые культурные ценности, делая их доступными
+                            для всех жителей и гостей нашего города.</p>
+                    </div>
+                    <div class="col-sm-6 mb-3 mb-sm-0">
+
+                        <img src="image/mus.jpg" class="figure-img img-fluid rounded" width="600" height="800"
+                            alt="image">
+                    </div>
+
+                    <div class="section-title p-2">
+                        <h2>О музее</h2>
+                    </div>
+
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-sm-6 mb-3 mb-sm-0">
+                                <img src="image/dior.jpg" class="figure-img img-fluid rounded" width="600" height="800"
+                                    alt="image">
+                            </div>
+                            <div class="col-sm-6 mb-3 mb-sm-0">
+                                <h2>о музее</h2>
+                                <p>Музей Невской битвы 1240 года посвящен одному из важнейших сражений в истории Древней
+                                    Руси. Именно здесь, на берегах Невы, дружина под предводительством князя Александра
+                                    Ярославича одержала decisive победу над шведскими войсками.</p>
+                                <p>В нашем музее вы сможете:</p>
+                                <ul>
+                                    <li>Увидеть уникальные археологические находки с места битвы</li>
+                                    <li>Ознакомиться с реконструкцией вооружения и доспехов XIII века</li>
+                                    <li>Проследить ход битвы на интерактивной карте</li>
+                                    <li>Узнать о жизни и подвиге Александра Невского</li>
+                                </ul>
+                                <p>Музей был основан в 2008 году при поддержке исторического общества и продолжает
+                                    расширять свою экспозицию.</p>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </section>
+
+
+        <!-- <section id="tests" class="page-section">
+        <section class="container my-5">
+            <div class="section-title">
+                <figure class="text-center">
+                <h2>Экспозиции</h2>
+                </figure>
+            </div>
+
+            <div class="container">
+              <div class="row">
+                <div class="col-sm-4 mb-3 mb-sm-0">
+                    <div class="card">
+                    <div class="card-body">
+                        <img src="image/mus.jpg"  class="img-fluid" width="600" height="800" alt="image">
+                        <h5 class="card-title">Особое обращение с заголовком</h5>
+                        <p class="card-text">С вспомогательным текстом ниже в качестве естественного перехода к дополнительному контенту.</p>
+                        <a href="#" class="btn btn-primary">Перейти куда-нибудь</a>
+                    </div>
+                    </div>
+                </div>
+                <div class="col-sm-4 mb-3 mb-sm-0">
+                    <div class="card">
+                        <div class="card-body">
+                            <img src="image/dior.jpg"  class="img-fluid w-100 h-100" style="object-fit: cover;" alt="image">
+                            <h5 class="card-title">Особое обращение с заголовком</h5>
+                            <p class="card-text">С вспомогательным текстом ниже в качестве естественного перехода к дополнительному контенту.</p>
+                            <a href="#" class="btn btn-primary">Перейти куда-нибудь</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4 mb-3 mb-sm-0">
+                    <div class="card"> 
+                    <div class="card-body">
+                        <img src="image/testpucture2.jpg" class="img-fluid w-100 h-100" style="object-fit: cover;" alt="image">
+                        <h5 class="card-title">Особое обращение с заголовком</h5>
+                        <p class="card-text">С вспомогательным текстом ниже в качестве естественного перехода к дополнительному контенту.</p>
+                        <a href="#" class="btn btn-primary">Перейти куда-нибудь</a>
+                    </div>
+                   
+                </div>
+                </div>
+                <div class="col-sm-4 mb-3 mb-sm-0">
+                    <div class="card">
+                    <div class="card-body">
+                        <img src="image/testpucture2.jpg" class="card-img-top" alt="image">
+                        <h5 class="card-title">Особое обращение с заголовком</h5>
+                        <p class="card-text">С вспомогательным текстом ниже в качестве естественного перехода к дополнительному контенту.</p>
+                        <a href="#" class="btn btn-primary">Перейти куда-нибудь</a>
+                    </div>
+                </div>
+                </div>
+
+
+        </section>
+    </section> -->
+
+        <!-- <section>
+            <figure class="text-center">
+                <h1>переход</h1>
+            </figure>
+        </section> -->
+
+        <section id="services" class="page-section">
+            <div class="container-fluid ">
+                <div class="section-title">
+                    <h2>Услуги  клуба</h2>
+                </div>
+                
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <div class="col">
+                        <div class="card h-100 exhibit-card">
+                            <div class="exhibit-image">
+                            <img src="image/dior.jpg" class="card-img-top" alt="...">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Заголовок карточки</h5>
+                            <p class="card-text">Это более длинная карта С вспомогательным текстом ниже в качестве естественного перехода к дополнительному контенту. Этот контент немного длиннее.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 exhibit-card">
+                        <div class="exhibit-image">
+                        <img src="image/testpicture.jpg" class="card-img-top" alt="...">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Заголовок карточки</h5>
+                            <p class="card-text">Это более длинная карта С вспомогательным текстом ниже в качестве естественного перехода к дополнительному контенту. Этот контент немного длиннее.</p>
+                        </div>
+                    </div>
+                </div>
+                    <div class="col">
+                        <div class="card h-100 exhibit-card">
+                            <div class="exhibit-image">
+                        <img src="image/testpucture2.jpg" class="card-img-top" alt="...">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Заголовок карточки</h5>
+                            <p class="card-text">Это более длинная карта С вспомогательным текстом ниже в качестве естественного перехода к дополнительному контенту.</p>
+                        </div>
+                    </div>
+                </div>
+                    <div class="col">
+                        <div class="card h-100 exhibit-card">
+                            <div class="exhibit-image">
+                        <img src="image/logo.png" class="card-img-top" alt="...">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Заголовок карточки</h5>
+                            <p class="card-text">Это более длинная карта С вспомогательным текстом ниже в качестве естественного перехода к дополнительному контенту. Этот контент немного длиннее.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">
+                    <h2>Услуги музея</h2>
+                </div>
+                
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <div class="col">
+                        <div class="card h-100 exhibit-card">
+                            <div class="exhibit-image">
+                            <img src="image/dior.jpg" class="card-img-top" alt="...">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Заголовок карточки</h5>
+                            <p class="card-text">Это более длинная карта С вспомогательным текстом ниже в качестве естественного перехода к дополнительному контенту. Этот контент немного длиннее.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 exhibit-card">
+                        <div class="exhibit-image">
+                        <img src="image/testpicture.jpg" class="card-img-top" alt="...">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Заголовок карточки</h5>
+                            <p class="card-text">Это более длинная карта С вспомогательным текстом ниже в качестве естественного перехода к дополнительному контенту. Этот контент немного длиннее.</p>
+                        </div>
+                    </div>
+                </div>
+                    <div class="col">
+                        <div class="card h-100 exhibit-card">
+                            <div class="exhibit-image">
+                        <img src="image/testpucture2.jpg" class="card-img-top" alt="...">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Заголовок карточки</h5>
+                            <p class="card-text">Это более длинная карта С вспомогательным текстом ниже в качестве естественного перехода к дополнительному контенту.</p>
+                        </div>
+                    </div>
+                </div>
+                    <div class="col">
+                        <div class="card h-100 exhibit-card">
+                            <div class="exhibit-image">
+                        <img src="image/testpucture2.jpg" class="card-img-top" alt="...">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Заголовок карточки</h5>
+                            <p class="card-text">Это более длинная карта С вспомогательным текстом ниже в качестве естественного перехода к дополнительному контенту. Этот контент немного длиннее.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about services">
+        <div class="container  exhibits-title">
+                <div class="section-title">
+                    <h2>описание конкретной услуги клуба/музея</h2>
+                </div>
+            </div>
+            <div class="container">
+                <div class="row ">
+                    <div class="col-md-auto mx-start">
+                        <div class="visit-content">
+                            <div class="visit-info">
+                                <div class="info-item">
+                                    <h3>название услуги</h3>
+                                    <p>полное ее описание. Отступы будут еще радактироваться </p>
+                                    <p>полное ее описание. Размер шрифта тооже</p>
+                                    <p>полное ее описание вфвафывпфывп</p>
+                                    <p>полное ее описание вфвафывпфывп</p>
+                                    <p>полное ее описание вфвафывпфывп</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-8 col-md-6 mx-auto ">
+                        <h3>тут картинки будут менятся,словно галерея</h3>
+                    <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                            <img src="image/dior.jpg" class="d-block w-100" alt="...">
+                            </div>
+                            <div class="carousel-item">
+                            <img src="image/testpicture.jpg" class="d-block w-100" alt="...">
+                            </div>
+                            <div class="carousel-item">
+                            <img src="image/testpucture2.jpg" class="d-block w-100" alt="...">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Предыдущий</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Следующий</span>
+                        </button>
+                        </div>
+                </div>
+                </div>
+            </div>
+
+
+    </section>
+
+
+
+        <section id="exhibits" class="page-section exhibits-bg">
+            <div class="container  exhibits-title">
+                <div class="section-title">
+                    <h2>Экспозиции</h2>
+                </div>
+            </div>
+            
+            <div class="row g-3">
+                <!-- Карточка 1 -->
+                <div class="col-sm-4 mb-3 mb-sm-0">
+                    <div class="card exhibit-card">
+                        <div class="exhibit-image">
+                            <img src="image/testpicture.jpg" class="card-img-top" alt="Археологические находки">
+                        </div>
+                        <div class="card-body exhibit-info">
+                            <h3 class="card-title">Археологические находки</h3>
+                            <p class="card-text">Подлинные предметы, обнаруженные на месте битвы: оружие, детали
+                                доспехов, предметы быта.</p>
+                            <a href="#" class="btn btn-primary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card exhibit-card">
+                        <div class="exhibit-image">
+                            <img src="image/testpicture.jpg" class="card-img-top" alt="Исторические документы">
+                        </div>
+                        <div class="card-body exhibit-info">
+                            <h3 class="card-title">Исторические документы</h3>
+                            <p class="card-text">Рукописи, карты и официальные документы, рассказывающие о событиях
+                                прошлого.</p>
+                            <a href="#" class="btn btn-primary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card exhibit-card">
+                        <div class="exhibit-image">
+                            <img src="image/testpucture2.jpg" class="card-img-top" alt="Художественные произведения">
+                        </div>
+                        <div class="card-body exhibit-info">
+                            <h3 class="card-title">Художественные произведения</h3>
+                            <p class="card-text">Картины, скульптуры и другие произведения искусства, отражающие
+                                исторические события.</p>
+                            <a href="#" class="btn btn-primary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка 4 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card exhibit-card">
+                        <div class="exhibit-image">
+                            <img src="image/testpucture2.jpg" class="card-img-top" alt="Этнографическая коллекция">
+                        </div>
+                        <div class="card-body exhibit-info">
+                            <h3 class="card-title">Этнографическая коллекция</h3>
+                            <p class="card-text">Предметы народного быта, костюмы и ремесленные изделия разных эпох.</p>
+                            <a href="#" class="btn btn-primary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка 5 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card exhibit-card">
+                        <div class="exhibit-image">
+                            <img src="image/dior.jpg" class="card-img-top" alt="Военная история">
+                        </div>
+                        <div class="card-body exhibit-info">
+                            <h3 class="card-title">Военная история</h3>
+                            <p class="card-text">Оружие, униформа и награды, рассказывающие о военных конфликтах разных
+                                периодов.</p>
+                            <a href="#" class="btn btn-primary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка 6 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card exhibit-card">
+                        <div class="exhibit-image">
+                            <img src="image/mus.jpg" class="card-img-top" alt="Природные экспонаты">
+                        </div>
+                        <div class="card-body exhibit-info">
+                            <h3 class="card-title">Природные экспонаты</h3>
+                            <p class="card-text">Минералы, окаменелости и образцы флоры и фауны нашего региона.</p>
+                            <a href="#" class="btn btn-primary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+
+
+        <!-- 
+     <section id="test" class="page-section">
+            <div class="container">
+                <div class="section-title">
+                    <h1>акции этого месяца</h1>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="wwwroot/images/school.jpg" alt="школа">
+                        </div>
+                        <div class="service-content">
+                            <h3>1 сентября</h3>
+                            <p>Переворачивай каленадарь этой осени</p>
+                        </div>
+
+                    </div>
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="wwwroot/images/kish.jpg" alt="киш">
+                        </div>
+                        <div class="service-content">
+                            <h3>ееее рок</h3>
+                            <p>знатное разъебалово</p>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="wwwroot/images/birpong.webp" alt="пево">
+                        </div>
+                        <div class="service-content">
+                            <h3>бирспорт</h3>
+                            <p>закиь пару бокалов</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        -->
+
+
+
+        <!-- <section id="about" class="page">
+            <section class="container my-5">
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <h2>О нашем комплексе</h2>
+                        <p>Мы объединяем под одной крышей Дом культуры и Музей, создавая уникальное пространство для
+                            культурного развития, творческого самовыражения и знакомства с историческим наследием.</p>
+                        <p>Наша миссия - сохранять традиции и создавать новые культурные ценности, делая их доступными
+                            для всех жителей и гостей нашего города.</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">Дом культуры</h5>
+                                        <p class="card-text">Творческие студии, концерты, выставки и мероприятия для
+                                            всех возрастов</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">Музей</h5>
+                                        <p class="card-text">Постоянные экспозиции, временные выставки, экскурсии и
+                                            лекции</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section> -->
+
+        <section id="booking" class="page">
+            <div class="section-title">
+                <h2>бронирование посещения</h2>
+            </div>
+
+            <div class="container">
+                <div class="row ">
+                    <div class="col-md-auto mx-auto">
+                        <div class="visit-content">
+                            <div class="visit-info">
+                                <div class="info-item">
+                                    <h3>бронирование посещения</h3>
+                                    <p>по номеру телефона</p>
+                                    <p>отправить заявку онлайн</p>
+                                </div>
+                                <div class="info-item">
+                                    <h3>Стоимость билетов</h3>
+                                    <p>Взрослые: </p>
+                                    <p>Студенты и пенсионеры: </p>
+                                    <p>Дети до 16 лет: бесплатно</p>
+                                </div>
+                                <div class="info-item">
+                                    <h3>Адрес</h3>
+                                    <p> Шлиссельбургское ш., 48, Усть-Ижора,<br> г.Санкт-Петербург, Россия, 196645, Усть-Ижора</p>
+                                </div>
+                                <div class="info-item">
+                                    <h3>Контакты</h3>
+                                    <p>Телефон: +7 (911) 925-16-70</p>
+                                    <p>Email: ust-izora.mamo@mail.ru</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-8 col-md-6 mx-auto ">
+                        <div class="visit-form">
+                            <h3>Забронировать посещение</h3>
+                            <form id="bookingForm">
+                                <input type="text" placeholder="Ваше имя" required>
+                                <input type="email" placeholder="Email" required>
+                                <input type="tel" placeholder="Телефон">
+                                <input type="date" required>
+                                <input type="time" required>
+                                <textarea placeholder="Дополнительные пожелания"></textarea>
+                                <button type="submit" class="btn btn-warning">Отправить заявку</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+
+
+        <section id="contacts" class="page visit-bg">
+            <div class="section-title">
+                <h2>Посещение музея</h2>
+            </div>
+
+            <div class="container">
+            <div class="row ">
+                <div class="visit-content">
+                    <div class="col-md-auto mx-auto">
+
+                        <div class="visit-info">
+                            <div class="info-item">
+                                <h3>Часы работы</h3>
+                                <p>Вторник - Воскресенье: 10:00 - 18:00</p>
+                                <p>Понедельник: выходной</p>
+                            </div>
+                            <div class="info-item">
+                                <h3>Стоимость билетов</h3>
+                                <p>Взрослые: </p>
+                                <p>Студенты и пенсионеры: </p>
+                                <p>Дети до 16 лет: бесплатно</p>
+                            </div>
+                            <div class="info-item">
+                                <h3>Адрес</h3>
+                                <p> Шлиссельбургское ш., 48, Усть-Ижора,<br> г.Санкт-Петербург, Россия, 196645,
+                                    Усть-Ижора</p>
+                            </div>
+                            <div class="info-item">
+                                <h3>Контакты</h3>
+                                <p>Телефон: +7 (911) 925-16-70</p>
+                                <p>Email: ust-izora.mamo@mail.ru</p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-10 col-md-6 mx-auto ">
+                        <div class="map-container ">
+                            <script type="text/javascript" charset="utf-8" async
+                            src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A650cdd8f9a99a222c10e6a5143bccda67d3605fbfed3a83fc016d278092998c7&amp;width=100%&amp;height=400&amp;lang=ru_RU&amp;scroll=true">
+                        </script>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    </main>
+
+    <!-- Контакты -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+                    <figure class="text-center">
+                        <h6>Музей Невской битвы 1240</h3>
+                            <p>Сохраняя историю для будущих поколений</p>
+                    </figure>
+                    <!-- <h5>Контакты</h5>
+                    <p>Адрес: ул. Культурная, д. 1</p>
+                    <p>Телефон: +7 (123) 456-78-90</p>
+                    <p>Email: info@culture-museum.ru</p> -->
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <figure class="text-center">
+                        <h6>Контакты</h3>
+                            <p>г. Санкт-Петербург, ул. Невская, 124</p>
+                            <p>+7 (812) 123-45-67</p>
+                            <p>info@nevabitva1240.ru</p>
+                    </figure>
+                    <!-- <h5>Часы работы</h5>
+                    <p>Пн-Пт: 10:00 - 20:00</p>
+                    <p>Сб-Вс: 10:00 - 18:00</p> -->
+                </div>
+                
+                
+                <div class="col-md-4 mb-3">
+                    <h5>Мы в соцсетях</h5>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="#" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-vk"></i> ВКонтакте
+                        </a>
+                        <a href="#" class="btn btn-outline-info btn-sm">
+                            <i class="bi bi-telegram"></i> Telegram
+                        </a>
+                        <a href="#" class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-youtube"></i> YouTube
+                        </a>
+                        <a href="#" class="btn btn-outline-dark btn-sm" style="border-color: #E4405F; color: #E4405F;">
+                            <i class="bi bi-instagram"></i> Instagram
+                        </a>
+                    </div>
+                    
+                    <div>
+                        <a href="#" class="text-light me-2">VK</a>
+                        <a href="#" class="text-light me-2">Instagram</a>
+                        <a href="#" class="text-light">Facebook</a>
+                    </div>
+                </div>
+                
+            </div>
+            <hr class="bg-light">
+
+            <div class="text-center">
+                <p>&copy; 2023 Дом культуры и музей. Все права защищены.</p>
+            </div>
+        </div>
+
+
+
+
+
+        <!-- <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Музей Невской битвы 1240</h3>
+                    <p>Сохраняя историю для будущих поколений</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>г. Санкт-Петербург, ул. Невская, 124</p>
+                    <p>+7 (812) 123-45-67</p>
+                    <p>info@nevabitva1240.ru</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Мы в соцсетях</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Музей Невской битвы 1240. Все права защищены.</p>
+            </div>
+        </div> -->
+    </footer>
+
+
+    <script src="js/bootstrap.bundle.js"> </script>
+
+
+    <!-- <script>
+
+         const menuToggle = document.getElementById('menuToggle');
+        const menu = document.getElementById('menu');
+        
+        menuToggle.addEventListener('click', () => {
+            menu.classList.toggle('active');
+        });
+        
+        // Header scroll effect
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    menu.classList.remove('active');
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animation on scroll
+        function checkVisibility() {
+            const heroContent = document.querySelector('.hero-content');
+            const exhibitCards = document.querySelectorAll('.exhibit-card');
+            
+            // Hero content animation
+            if (isInViewport(heroContent)) {
+                heroContent.classList.add('visible');
+            }
+            
+            // Exhibit cards animation
+            exhibitCards.forEach(card => {
+                if (isInViewport(card)) {
+                    card.classList.add('visible');
+                }
+            });
+        }
+        
+        function isInViewport(element) {
+            if (!element) return false;
+            
+            const rect = element.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+        
+        // Initial check and then on scroll
+        window.addEventListener('load', checkVisibility);
+        window.addEventListener('scroll', checkVisibility);
+        
+        // Form submission
+        const bookingForm = document.getElementById('bookingForm');
+        
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Спасибо! Ваша заявка принята. Мы свяжемся с вами в ближайшее время.');
+                this.reset();
+            });
+        }
+        </script> -->
+
+</body>
+
+</html>
